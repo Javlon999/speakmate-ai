@@ -1,0 +1,48 @@
+{"id":"r01","query":"I cook yesterday","expected":"past-simple"}
+{"id":"r02","query":"I have a apple","expected":"article-a-an"}
+{"id":"r03","query":"I am teacher","expected":"article-missing"}
+{"id":"r04","query":"He work in a bank","expected":"third-person-s"}
+{"id":"r05","query":"She don't like tea","expected":"third-person-s"}
+{"id":"r06","query":"Yesterday I am go to the store","expected":"be-plus-verb"}
+{"id":"r07","query":"I will meet him in Monday","expected":"prepositions-time"}
+{"id":"r08","query":"I yesterday plov cooked","expected":"word-order"}
+{"id":"r09","query":"What you did last weekend?","expected":"question-formation"}
+{"id":"r10","query":"I have much friends","expected":"much-many"}
+{"id":"r11","query":"I have been to Turkey last year","expected":"perfect-vs-past"}
+{"id":"r12","query":"Ingliz tilida o'tgan zamon qanday yasaladi?","expected":"past-simple"}
+{"id":"r13","query":"a va an qachon ishlatiladi?","expected":"article-a-an"}
+{"id":"r14","query":"My brother like football","expected":"third-person-s"}
+{"id":"r15","query":"We goed to the park","expected":"past-simple"}
+{"id":"r16","query":"I bought a umbrella","expected":"article-a-an"}
+{"id":"r17","query":"She is engineer","expected":["article-missing","vocab-work"]}
+{"id":"r18","query":"My birthday is in 5 May","expected":"prepositions-time"}
+{"id":"r19","query":"Where you are going?","expected":"question-formation"}
+{"id":"r20","query":"There are much people here","expected":"much-many"}
+{"id":"r21","query":"I have seen him yesterday","expected":"perfect-vs-past"}
+{"id":"r22","query":"I now homework doing","expected":"word-order"}
+{"id":"r23","query":"I am go to school every day","expected":"be-plus-verb"}
+{"id":"r24","query":"He go to school","expected":"third-person-s"}
+{"id":"r25","query":"I am agree","expected":"be-plus-verb"}
+{"id":"r26","query":"She have two sisters","expected":"third-person-s"}
+{"id":"r27","query":"Present Perfect nima?","expected":"perfect-vs-past"}
+{"id":"r28","query":"an yoki a","expected":"article-a-an"}
+{"id":"r29","query":"What did you do last weekend? I don't know how to say","expected":"past-simple"}
+{"id":"r30","query":"What did you do yesterday? Men kecha kinoga bordim","expected":"past-simple"}
+{"id":"r31","query":"Tell me about your father. Mening otam bankda ishlaydi","expected":["third-person-s","article-missing"]}
+{"id":"r32","query":"What do you do for work? Men o'qituvchiman","expected":"article-missing"}
+{"id":"r33","query":"They was very happy","expected":"was-were"}
+{"id":"r34","query":"I will to call you tomorrow","expected":"future-will-going-to"}
+{"id":"r35","query":"He must goes now","expected":"modal-verbs"}
+{"id":"r36","query":"This book is more cheaper than that","expected":"comparatives"}
+{"id":"r37","query":"In my city have many parks","expected":"there-is-are"}
+{"id":"r38","query":"I don't have some money","expected":"some-any"}
+{"id":"r39","query":"I enjoy to swim","expected":"verb-ing-to"}
+{"id":"r40","query":"I have two childs","expected":"plural-nouns"}
+{"id":"r41","query":"This is Ali car","expected":"possessives"}
+{"id":"r42","query":"I need an advice","expected":"uncountable-nouns"}
+{"id":"r43","query":"I am knowing this word","expected":"present-continuous"}
+{"id":"r44","query":"If it will rain, I stay home","expected":"first-conditional"}
+{"id":"r45","query":"I live at Tashkent","expected":"prepositions-place"}
+{"id":"r46","query":"I wake up usually at six","expected":"frequency-adverbs"}
+{"id":"r47","query":"Yesterday I buyed bread","expected":"irregular-past-verbs"}
+{"id":"r48","query":"How do you say qishloq in English?","expected":"phrase-ask-meaning"}

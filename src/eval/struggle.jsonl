@@ -1,0 +1,38 @@
+{"id":"s01","question":"What did you do last weekend?","text":"I went to the village with my family and we cooked plov.","struggle":false,"difficulty":"clear"}
+{"id":"s02","question":"What did you do last weekend?","text":"I don't know how to say...","struggle":true,"difficulty":"clear"}
+{"id":"s03","question":"What did you do last weekend?","text":"Men dam olish kuni... uhm... went to... qishloq.","struggle":true,"difficulty":"clear"}
+{"id":"s04","question":"What do you do for work?","text":"Work. Computer.","struggle":true,"difficulty":"borderline"}
+{"id":"s05","question":"What do you do for work?","text":"I am a developer. I build websites for clients.","struggle":false,"difficulty":"clear"}
+{"id":"s06","question":"Tell me about your family.","text":"My father he work in bank and my mother is teacher.","struggle":false,"difficulty":"borderline"}
+{"id":"s07","question":"Tell me about your family.","text":"Tushunmadim, nima deyapsiz?","struggle":true,"difficulty":"clear"}
+{"id":"s08","question":"Describe your city.","text":"Tashkent is... how to say... katta... big, and many... uhm...","struggle":true,"difficulty":"clear"}
+{"id":"s09","question":"What do you do for work?","text":"I am a teacher. I teach children at school every day.","struggle":false,"difficulty":"clear"}
+{"id":"s10","question":"Do you like your job?","text":"Yes, I do.","struggle":false,"difficulty":"clear"}
+{"id":"s11","question":"What is your favorite food?","text":"Plov.","struggle":false,"difficulty":"borderline"}
+{"id":"s12","question":"Tell me about your hobbies.","text":"Umm... I think... I like... reading books. Umm, yes, I read books every evening.","struggle":false,"difficulty":"borderline"}
+{"id":"s13","question":"Describe your daily routine.","text":"I wake up at 7, I go to work, and in evening I come back home and I watch TV.","struggle":false,"difficulty":"borderline"}
+{"id":"s14","question":"Have you traveled abroad?","text":"Yes, I went to Turkey last year with my friends.","struggle":false,"difficulty":"clear"}
+{"id":"s15","question":"Tell me about your city.","text":"City is... qanday aytiladi... katta va... I don't know this word.","struggle":true,"difficulty":"clear"}
+{"id":"s16","question":"What did you eat for breakfast?","text":"Non. Choy.","struggle":true,"difficulty":"borderline"}
+{"id":"s17","question":"Do you have any brothers or sisters?","text":"No, I don't.","struggle":false,"difficulty":"clear"}
+{"id":"s18","question":"What is your favorite season?","text":"Yordam bera olasizmi, bilmayapman nima deyishni.","struggle":true,"difficulty":"clear"}
+{"id":"s19","question":"How was your trip to Samarkand?","text":"It was... umm... umm... very... umm... I don't remember the word... umm...","struggle":true,"difficulty":"clear"}
+{"id":"s20","question":"What is your dream job?","text":"I want to become a doctor because I like helping people and I am interested in medicine.","struggle":false,"difficulty":"clear"}
+{"id":"s21","question":"What did you do yesterday?","text":"Yesterday I am go store buy bread and the milk was.","struggle":true,"difficulty":"borderline"}
+{"id":"s22","question":"What is your hobby?","text":"What does hobby mean?","struggle":true,"difficulty":"borderline"}
+{"id":"s23","question":"What do you do for work?","text":"I like cats.","struggle":true,"difficulty":"borderline"}
+{"id":"s24","question":"Where does your father work?","text":"My father works in Chorsu bazaar.","struggle":false,"difficulty":"clear"}
+{"id":"s25","question":"Do you speak any other languages?","text":"I speak Uzbek, Russian and a little English.","struggle":false,"difficulty":"clear"}
+{"id":"s26","question":"What did you do last weekend?","text":"i dont know","struggle":true,"difficulty":"clear"}
+{"id":"s27","question":"Tell me about your city.","text":"Tashkent is big city. Many people. Many cars.","struggle":false,"difficulty":"borderline"}
+{"id":"s28","question":"What did you eat for breakfast?","text":"I eat bread and tea.","struggle":false,"difficulty":"borderline"}
+{"id":"s29","question":"Describe your best friend.","text":"He is... uhm... how I say... kind.","struggle":true,"difficulty":"clear"}
+{"id":"s31","question":"What do you do in the evening?","text":"Я смотрю телевизор.","struggle":true,"difficulty":"clear"}
+{"id":"s32","question":"Can you describe your house?","text":"Yes.","struggle":true,"difficulty":"borderline"}
+{"id":"s33","question":"Do you like football?","text":"Yes, I like football very much, my favorite team is Pakhtakor.","struggle":false,"difficulty":"clear"}
+{"id":"s34","question":"What time do you wake up?","text":"Seven.","struggle":false,"difficulty":"borderline"}
+{"id":"s35","question":"What did you do last weekend?","text":"hi how are you doing I do not know man I can not remember what I did","struggle":false,"difficulty":"borderline"}
+{"id":"s36","question":"What do you do on weekends?","text":"I don't know, I never think about it.","struggle":false,"difficulty":"borderline"}
+{"id":"s37","question":"What is your favorite movie?","text":"I don't know the name in English.","struggle":true,"difficulty":"clear"}
+{"id":"s38","question":"Where did you go?","text":"I can't remember the word for it in English.","struggle":true,"difficulty":"clear"}
+{"id":"s39","question":"What did you do last weekend?","text":"hi man how are you i do not know man what I did","struggle":false,"difficulty":"borderline"}

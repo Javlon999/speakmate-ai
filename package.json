@@ -1,0 +1,43 @@
+{
+  "name": "speakmate-ai",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "tsx watch --env-file=.env src/index.ts",
+    "hello": "tsx --env-file=.env src/scripts/hello.ts",
+    "db:check": "tsx --env-file=.env src/scripts/db-check.ts",
+    "db:migrate": "tsx --env-file=.env src/scripts/migrate.ts",
+    "protocol:check": "tsx src/scripts/protocol-check.ts",
+    "adapters:check": "tsx src/scripts/adapters-check.ts",
+    "ws:client": "tsx src/scripts/ws-client.ts",
+    "ws:errors": "tsx src/scripts/ws-client-errors.ts",
+    "rules:check": "tsx src/scripts/rules-check.ts",
+    "typecheck": "tsc --noEmit",
+    "eval:struggle": "tsx --env-file=.env src/scripts/eval-struggle.ts",
+    "embed:check": "tsx --env-file=.env src/scripts/embed-check.ts",
+    "rag:ingest": "tsx --env-file=.env src/scripts/ingest.ts",
+    "eval:retrieval": "tsx --env-file=.env src/scripts/eval-retrieval.ts",
+    "retrieve:check": "tsx --env-file=.env src/scripts/retrieve-check.ts",
+    "db:up": "docker compose up -d",
+    "db:down": "docker compose down"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.3.0",
+    "@fastify/websocket": "^11.3.4",
+    "@langchain/core": "^1.3.4",
+    "@langchain/langgraph": "^1.6.1",
+    "fastify": "^5.12.7",
+    "pg": "^8.23.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "@types/pg": "^8.23.1",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}

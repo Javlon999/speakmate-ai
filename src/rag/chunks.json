@@ -1,0 +1,75 @@
+[
+  {
+  "slug": "past-simple",
+  "topic": "grammar",
+  "level": "A2",
+  "title": "Past Simple: o'tgan zamon",
+  "content": "Past Simple o'tgan zamonda tugagan ish-harakatni bildiradi (yesterday, last week, in 2020 kabi so'zlar bilan). Muntazam fe'llarga -ed qo'shiladi: cook → cooked, work → worked. Noto'g'ri fe'llar shaklini o'zgartiradi: go → went, eat → ate, see → saw. Odatiy xato: fe'lni o'tgan zamonga o'tkazmaslik. Xato: I cook plov yesterday. To'g'ri: I cooked plov yesterday. Kalit so'zlar: past tense, o'tgan zamon, yesterday, last week, ago, -ed qo'shimchasi, went, goed (xato), o'tgan zamon qanday yasaladi."
+},
+ {
+  "slug": "article-a-an",
+  "topic": "grammar",
+  "level": "A1",
+  "title": "A va an artikllari",
+  "content": "A undosh tovush bilan boshlanadigan so'zlar oldida ishlatiladi (a book, a teacher), an esa unli tovush bilan boshlanadigan so'zlar oldida (an apple, an egg). Muhimi harf emas, tovush: an hour (h o'qilmaydi), a university (yu- tovushi bilan boshlanadi). Xato: a apple. To'g'ri: an apple. Kalit so'zlar: a, an, artikl, article, a va an qachon ishlatiladi, an umbrella, an hour, an orange."
+},
+  {
+  "slug": "article-missing",
+  "topic": "grammar",
+  "level": "A1",
+  "title": "Artikl tushib qolishi",
+  "content": "O'zbek tilida artikl yo'q, shuning uchun inglizchada u ko'pincha tushib qoladi. Sanaladigan birlikdagi otdan oldin a, an yoki the kerak. Kasbni aytganda ham: Xato: I am teacher. To'g'ri: I am a teacher. Xato: I live in house. To'g'ri: I live in a house. Ko'plikda artikl kerak emas: I like books."
+},
+  {
+  "slug": "third-person-s",
+  "topic": "grammar",
+  "level": "A1",
+  "title": "He, she, it bilan fe'lga -s qo'shish",
+  "content": "Present Simple da he, she, it bilan fe'lga -s qo'shiladi: he works, she lives. Inkorda does not (doesn't) ishlatiladi va fe'l o'zgarmaydi: She doesn't like tea. Xato: He work in a bank. Xato: She don't like tea. To'g'ri: He works in a bank. She doesn't like tea. Kalit so'zlar: -s qo'shimchasi, my brother likes, she doesn't, he does not, he she it."
+},
+  {
+    "slug": "be-plus-verb",
+    "topic": "grammar",
+    "level": "A1",
+    "title": "Am, is, are bilan asosiy fe'lni aralashtirmaslik",
+    "content": "Be fe'li (am, is, are) bilan asosiy fe'lni ketma-ket qo'ymang. Oddiy hozirgi zamon: I go to work. Hozir davom etayotgan ish: I am going to work (-ing bilan). O'tgan zamon: I went to work. Xato: I am go to the store. To'g'ri: I go to the store, I am going to the store yoki Yesterday I went to the store."
+  },
+  {
+    "slug": "prepositions-time",
+    "topic": "grammar",
+    "level": "A2",
+    "title": "Vaqt predloglari: in, on, at",
+    "content": "At aniq soat uchun (at 7 o'clock), on kunlar va sanalar uchun (on Monday, on 5 May), in oy, yil, fasl va kunning qismlari uchun (in July, in 2024, in summer, in the morning). Xato: in Monday, at the morning. To'g'ri: on Monday, in the morning. Istisnolar: at night, at the weekend."
+  },
+  {
+    "slug": "word-order",
+    "topic": "grammar",
+    "level": "A1",
+    "title": "So'z tartibi: ega, fe'l, to'ldiruvchi",
+    "content": "O'zbek tilida fe'l gap oxirida keladi (Men plov pishirdim), inglizchada esa tartib: ega + fe'l + to'ldiruvchi (I cooked plov). Vaqt odatda gap oxiriga yoki boshiga qo'yiladi. Xato: I yesterday plov cooked. To'g'ri: I cooked plov yesterday. Xato: My family I visited. To'g'ri: I visited my family. Kalit so'zlar: word order, so'z tartibi, fe'l gap oxirida, ega fe'l to'ldiruvchi. Xato: I homework do now. To'g'ri: I do my homework now."
+  },
+  {
+    "slug": "question-formation",
+    "topic": "grammar",
+    "level": "A2",
+    "title": "Savol tuzish: do, does, did",
+    "content": "Savol tuzishda Present Simple da do yoki does, Past Simple da did ishlatiladi, undan keyin fe'l asl shaklida turadi. Xato: Why you are late? To'g'ri: Why are you late? Xato: Where she works? To'g'ri: Where does she work? Xato: How much it costs? To'g'ri: How much does it cost? Be fe'li bilan savolda tartib almashadi: Are you ready?"
+  },
+  {
+    "slug": "much-many",
+    "topic": "grammar",
+    "level": "A2",
+    "title": "Much va many",
+    "content": "Many sanaladigan ko'plik otlar bilan ishlatiladi (many friends, many people), much esa sanalmaydigan otlar bilan (much water, much time). Darakli gapda ko'pincha a lot of qulay: I have a lot of friends. Xato: I have much friends. To'g'ri: I have many friends yoki I have a lot of friends."
+  },
+  {
+    "slug": "perfect-vs-past",
+    "topic": "grammar",
+    "level": "B1",
+    "title": "Present Perfect va Past Simple farqi",
+    "content": "Present Perfect (have yoki has + fe'lning uchinchi shakli) hayotdagi tajribani yoki hozirga bog'liq ishni bildiradi va aniq vaqt aytilmaydi: I have been to Turkey. Aniq o'tgan vaqt (yesterday, last year, in 2020) aytilsa, Past Simple ishlatiladi. Xato: I have been to Turkey last year. To'g'ri: I went to Turkey last year yoki I have been to Turkey."
+  }
+]
+  
+
+  
