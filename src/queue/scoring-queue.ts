@@ -50,7 +50,7 @@ async function runScoring(sessionId: string, isLastAttempt: boolean, log: Log): 
 
 export async function startScoringQueue(log: Log): Promise<void> {
   // pg-boss uchun to'g'ridan-to'g'ri (pooler'siz) ulanish yaxshiroq: PGBOSS_DATABASE_URL bilan beriladi
-  const url = process.env.PGBOSS_DATABASE_URL ?? config.DATABASE_URL;
+  const url = config.PGBOSS_DATABASE_URL ?? config.DATABASE_URL;
   if (!url) {
     log.error(new Error("DATABASE_URL yo'q"), "navbat ishga tushmadi: baholash to'g'ridan-to'g'ri ishlaydi");
     return;
