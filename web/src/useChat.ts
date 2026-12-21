@@ -10,18 +10,31 @@ export type ChatMessage = {
 
 export type ChatStatus = "connecting" | "active" | "ended" | "closed";
 
+export type Score = {
+  fluency: number | null;
+  grammar: number | null;
+  vocabulary: number | null;
+};
+
 // Server -> brauzer xabarlari (src/protocol.ts dagi ServerMessage bilan bir xil)
 type ServerMessage =
   | { type: "session.started"; sessionId: string }
   | { type: "text.delta"; text: string }
   | { type: "text.done"; text: string }
   | { type: "session.ended"; sessionId: string }
+  | { type: "score.ready"; sessionId: string; fluency: number | null; grammar: number | null; vocabulary: number | null }
+  | { type: "score.failed"; sessionId: string }
+  | { type: "feedback.ready"; sessionId: string; feedback: string | null }
   | { type: "error"; message: string };
 
 export function useChat(topic: string) {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [status, setStatus] = useState<ChatStatus>("connecting");
   const [error, setError] = useState<string | null>(null);
+  const [score, setScore] = useState<Score | null>(null);
+  const [scoreFailed, setScoreFailed] = useState(false);
+  // undefined = hali kelmagan, null = yaratib bo'lmadi, string = tayyor
+  const [feedback, setFeedback] = useState<string | null | undefined>(undefined);
   const wsRef = useRef<WebSocket | null>(null);
   const sessionIdRef = useRef<string>("");
 
@@ -63,6 +76,12 @@ export function useChat(topic: string) {
         });
       } else if (msg.type === "session.ended") {
         setStatus("ended");
+      } else if (msg.type === "score.ready") {
+        setScore({ fluency: msg.fluency, grammar: msg.grammar, vocabulary: msg.vocabulary });
+      } else if (msg.type === "score.failed") {
+        setScoreFailed(true);
+      } else if (msg.type === "feedback.ready") {
+        setFeedback(msg.feedback);
       } else if (msg.type === "error") {
         setError(msg.message);
       }
@@ -94,6 +113,8 @@ export function useChat(topic: string) {
   }, []);
 
   const isStreaming = messages.some((m) => m.streaming);
+  // sessiya tugagan, lekin ball hali kelmagan va xato ham bo'lmagan
+  const scorePending = status === "ended" && score === null && !scoreFailed;
 
-  return { messages, status, error, isStreaming, send, end };
+  return { messages, status, error, isStreaming, send, end, score, scoreFailed, scorePending, feedback };
 }

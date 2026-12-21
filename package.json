@@ -22,6 +22,11 @@
     "rag:ingest": "tsx --env-file=.env src/scripts/ingest.ts",
     "eval:retrieval": "tsx --env-file=.env src/scripts/eval-retrieval.ts",
     "retrieve:check": "tsx --env-file=.env src/scripts/retrieve-check.ts",
+    "rubric:check": "tsx src/scripts/rubric-check.ts",
+    "eval:label": "tsx src/scripts/label-sessions.ts",
+    "eval:scoring": "tsx --env-file=.env src/scripts/eval-scoring.ts",
+    "score:session": "tsx --env-file=.env src/scripts/score-session.ts",
+    "feedback:check": "tsx --env-file=.env src/scripts/feedback-check.ts",
     "db:up": "docker compose up -d",
     "db:down": "docker compose down"
   },
@@ -32,6 +37,7 @@
     "@langchain/langgraph": "^1.6.1",
     "fastify": "^5.12.7",
     "pg": "^8.23.1",
+    "pg-boss": "^12.38.2",
     "zod": "^4.6.7"
   },
   "devDependencies": {

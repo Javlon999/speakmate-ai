@@ -38,6 +38,25 @@ export const ServerMessage = z.discriminatedUnion("type", [
     type: z.literal("session.ended"),
     sessionId: z.string().uuid(),
   }),
+  // Baholash tugadi. Ball null bo'lsa, o'sha mezon baholanmadi (masalan, hamma gap o'zbekcha)
+  z.object({
+    type: z.literal("score.ready"),
+    sessionId: z.string().uuid(),
+    fluency: z.number().int().nullable(),
+    grammar: z.number().int().nullable(),
+    vocabulary: z.number().int().nullable(),
+  }),
+  // Baholash xato bilan tugadi (ball keyinroq GET /sessions/:id/score orqali olinishi mumkin)
+  z.object({
+    type: z.literal("score.failed"),
+    sessionId: z.string().uuid(),
+  }),
+  // Sonnet feedback tayyor (null = yaratib bo'lmadi, ball baribir bor)
+  z.object({
+    type: z.literal("feedback.ready"),
+    sessionId: z.string().uuid(),
+    feedback: z.string().nullable(),
+  }),
   z.object({
     type: z.literal("error"),
     message: z.string(),

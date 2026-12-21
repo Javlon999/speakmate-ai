@@ -36,3 +36,12 @@
 {"id":"s37","question":"What is your favorite movie?","text":"I don't know the name in English.","struggle":true,"difficulty":"clear"}
 {"id":"s38","question":"Where did you go?","text":"I can't remember the word for it in English.","struggle":true,"difficulty":"clear"}
 {"id":"s39","question":"What did you do last weekend?","text":"hi man how are you i do not know man what I did","struggle":false,"difficulty":"borderline"}
+{"id":"s40","question":"What did you enjoy most about working with your team?","text":"I enjoyed mostly with communication","struggle":false,"difficulty":"borderline"}
+{"id":"s41","question":"What do you do on weekends?","text":"I usually go to swimming pool and relax","struggle":false,"difficulty":"borderline"}
+{"id":"s42","question":"Why did you choose this job?","text":"Because salary is good and office is near my home","struggle":false,"difficulty":"borderline"}
+{"id":"s43","question":"How was your trip?","text":"It was very nice, we visited many old building","struggle":false,"difficulty":"borderline"}
+{"id":"s44","question":"What did you eat for lunch?","text":"I eat plov with my friend in cafeteria","struggle":false,"difficulty":"borderline"}
+{"id":"s45","question":"What did you do yesterday?","text":"I... yesterday... how say... ish... work","struggle":true,"difficulty":"clear"}
+{"id":"s46","question":"Why did you choose this job?","text":"Because I job the when family not so","struggle":true,"difficulty":"clear"}
+{"id":"s47","question":"How was your trip?","text":"Trip yes good, I not... the thing, place","struggle":true,"difficulty":"clear"}
+{"id":"s48","question":"What does your brother do?","text":"He hospital the work people","struggle":true,"difficulty":"borderline"}

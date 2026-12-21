@@ -1,4 +1,5 @@
 import Fastify from "fastify";
+import { z } from "zod";
 import { createNodes } from "./agent/nodes.js";
 import { buildGraph } from "./agent/graph.js";
 import websocket from "@fastify/websocket";
@@ -6,17 +7,53 @@ import { config } from "./config.js";
 import { ClientMessage, type ServerMessage } from "./protocol.js";
 import { pool } from "./db/pool.js";
 import {
+  startScoringQueue,
+  stopScoringQueue,
+  enqueueScoring,
+  registerNotifier,
+  unregisterNotifier,
+} from "./queue/scoring-queue.js";
+import {
   streamTutorReply,
   buildSystemPrompt,
   type ChatTurn,
 } from "./llm/tutor.js";
+import { registerHistoryRoutes } from "./routes/history.js";
 
 const app = Fastify({ logger: true });
 await app.register(websocket);
-
+registerHistoryRoutes(app);
 app.get("/health", async () => ({ ok: true, model: config.MODEL_FAST }));
+
+const UuidParam = z.string().uuid();
+
+app.get("/sessions/:id/score", async (req, reply) => {
+  const id = UuidParam.safeParse((req.params as { id: string }).id);
+  if (!id.success) return reply.code(400).send({ error: "id noto'g'ri" });
+
+  const s = await pool.query("select status from sessions where id = $1", [id.data]);
+  if (s.rows.length === 0) return reply.code(404).send({ error: "sessiya topilmadi" });
+  if (s.rows[0].status !== "finished") return reply.code(409).send({ error: "sessiya hali tugamagan" });
+
+  const r = await pool.query(
+    "select fluency, grammar, vocabulary, feedback_uz, rubric_version, created_at from scores where session_id = $1",
+    [id.data],
+  );
+  if (r.rows.length === 0) return reply.code(202).send({ status: "pending" });
+  return { status: "ready", ...r.rows[0] };
+});
+
 app.get("/ws", { websocket: true }, (socket) => {
-  const send = (msg: ServerMessage) => socket.send(JSON.stringify(msg));
+  const send = (msg: ServerMessage) => {
+    if (socket.readyState === 1) socket.send(JSON.stringify(msg)); // 1 = OPEN
+  };
+
+  // Bu socket kutayotgan sessiyalar: socket yopilsa, natijani yuborishni to'xtatamiz
+  // (ball baribir bazaga yoziladi va GET /sessions/:id/score orqali olinadi)
+  const waiting = new Set<string>();
+  socket.on("close", () => {
+    for (const id of waiting) unregisterNotifier(id);
+  });
 
   socket.on("message", async (raw: { toString: () => string }) => {
     let data: unknown;
@@ -103,6 +140,12 @@ app.get("/ws", { websocket: true }, (socket) => {
           });
         }
         send({ type: "session.ended", sessionId: msg.sessionId });
+
+        // Baholash navbatga qo'yiladi (pg-boss): server o'chsa ham yo'qolmaydi, xato bo'lsa qayta uriniladi.
+        // Natija shu socketga yuboriladi (ochiq bo'lsa), aks holda faqat bazaga yoziladi.
+        waiting.add(msg.sessionId);
+        registerNotifier(msg.sessionId, send);
+        void enqueueScoring(msg.sessionId, app.log);
       } catch (err) {
         app.log.error(err);
         send({ type: "error", message: "Sessiyani tugatib bo'lmadi" });
@@ -112,5 +155,15 @@ app.get("/ws", { websocket: true }, (socket) => {
     }
   });
 });
+
+await startScoringQueue(app.log);
+app.addHook("onClose", async () => {
+  await stopScoringQueue();
+});
+for (const signal of ["SIGINT", "SIGTERM"] as const) {
+  process.on(signal, () => {
+    void app.close().then(() => process.exit(0));
+  });
+}
 
 await app.listen({ port: config.PORT, host: "0.0.0.0" });

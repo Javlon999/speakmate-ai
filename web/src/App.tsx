@@ -1,19 +1,20 @@
 import { useEffect, useRef, useState } from "react";
 import { useChat } from "./useChat";
+import { ScoreCard } from "./ScoreCard";
 import "./App.css";
 
 const TOPIC = "weekend";
 
 export default function App() {
-  const { messages, status, error, isStreaming, send, end } = useChat(TOPIC);
+
+const { messages, status, error, isStreaming, send, end, score, scoreFailed, scorePending, feedback } = useChat(TOPIC);
   const [input, setInput] = useState("");
   const bottomRef = useRef<HTMLDivElement>(null);
 
-  // yangi xabar yoki bo'lak kelganda pastga aylantirish
+  // yangi xabar, bo'lak yoki ball kelganda pastga aylantirish
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [messages]);
-
+  },  [messages, score, scorePending, scoreFailed, feedback]);
   const canType = status === "active" && !isStreaming;
 
   const submit = (e: React.FormEvent) => {
@@ -47,6 +48,7 @@ export default function App() {
           </div>
         ))}
         {status === "ended" && <div className="notice">Sessiya tugadi.</div>}
+        {status === "ended" && <ScoreCard score={score} pending={scorePending} failed={scoreFailed} feedback={feedback} />}
         {status === "closed" && <div className="notice">Server bilan aloqa uzildi.</div>}
         {error && <div className="notice notice-error">{error}</div>}
         <div ref={bottomRef} />

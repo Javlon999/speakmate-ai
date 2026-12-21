@@ -24,4 +24,30 @@ create table if not exists messages (
   created_at timestamptz not null default now()
 );
 
+create table if not exists scores (
+  id uuid primary key default gen_random_uuid(),
+  session_id uuid not null unique references sessions(id) on delete cascade,
+  fluency int check (fluency between 0 and 100),
+  grammar int check (grammar between 0 and 100),
+  vocabulary int check (vocabulary between 0 and 100),
+  evidence jsonb not null,
+  rubric_version int not null default 1,
+  feedback_uz text,
+  created_at timestamptz not null default now()
+);
+
+
+create extension if not exists vector;
+
+create table if not exists knowledge_chunks (
+  id uuid primary key default gen_random_uuid(),
+  slug text not null unique,
+  topic text not null,
+  level text,
+  title text not null,
+  content text not null,
+  embedding vector(1024),
+  created_at timestamptz not null default now()
+);
+
 create index if not exists messages_session_idx on messages (session_id, created_at);
