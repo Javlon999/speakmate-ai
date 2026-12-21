@@ -1,7 +1,7 @@
 # P-1 Hujjat va config haqiqati
 
-Status: todo
-Tugadi: -
+Status: done
+Tugadi: 2026-12-21 c3e306e (review fix eb1e863)
 Faza: Poydevor ([plan](../plans/faza-0-poydevor.md))
 Entry point: Light
 Asosiy gate: Code review: hujjat koddan farq qilmasin
@@ -22,7 +22,7 @@ P-S1  Given repo toza klon qilingan
 ## TDD: avval yoziladigan testlar
 
 - [ ] Toza klonda README bo'yicha server va web ishga tushadi (Feature verification)
-- [ ] config.ts da ishlatilmaydigan o'zgaruvchi yo'q (Unit yoki typecheck)
+- [x] config.ts da ishlatilmaydigan o'zgaruvchi yo'q (Unit yoki typecheck)
 
 ## Qabul qoidasi
 
@@ -39,4 +39,7 @@ Kod mantig'ini o'zgartirish (faqat hujjat va config).
 
 | Gate | Qaror | Sabab |
 | --- | --- | --- |
-| | | |
+| Code review | approve | CR-001 tuzatildi (PGBOSS_DATABASE_URL config orqali); CR-002, CR-003 fix-later |
+| QA gates | passed | typecheck, npm test, web build, web lint |
+| Baseline v1 | tasdiqlanmagan | P-2 bu runda yo'q: baseline v1 ga nisbatan regressiya yo'q bandi isbotlanmagan |
+| README toza klon | bajarilmagan | haqiqiy kalit va baza kerak: qo'lda tekshiruv, katak belgilanmadi |
