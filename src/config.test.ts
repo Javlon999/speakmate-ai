@@ -1,3 +1,6 @@
+import { readdirSync, readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const KEYS = [
@@ -29,6 +32,25 @@ describe("config without keys", () => {
     const { config, configKeys } = await import("./config.js");
     expect([...configKeys].sort()).toEqual([...KEYS].sort());
     expect(config.MODEL_QUALITY).toBe("claude-sonnet-5-5");
+  });
+
+  it("every config key is read somewhere in src (no unused key)", async () => {
+    const { configKeys } = await import("./config.js");
+    const root = dirname(fileURLToPath(import.meta.url));
+    const files: string[] = [];
+    const walk = (dir: string) => {
+      for (const e of readdirSync(dir, { withFileTypes: true })) {
+        const p = join(dir, e.name);
+        if (e.isDirectory()) walk(p);
+        else if (p.endsWith(".ts") && !p.endsWith(".test.ts") && e.name !== "config.ts") files.push(p);
+      }
+    };
+    walk(root);
+    const text = files.map((f) => readFileSync(f, "utf8")).join("\n");
+    const unused = configKeys.filter(
+      (k) => !new RegExp(`config\\.${k}\\b|requireConfig\\(\\s*["']${k}["']`).test(text),
+    );
+    expect(unused).toEqual([]);
   });
 
   it("requireConfig throws the Uzbek message", async () => {
