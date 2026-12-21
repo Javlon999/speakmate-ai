@@ -17,6 +17,7 @@
     "ws:errors": "tsx src/scripts/ws-client-errors.ts",
     "rules:check": "tsx src/scripts/rules-check.ts",
     "typecheck": "tsc --noEmit",
+    "test": "vitest run",
     "eval:struggle": "tsx --env-file=.env src/scripts/eval-struggle.ts",
     "embed:check": "tsx --env-file=.env src/scripts/embed-check.ts",
     "rag:ingest": "tsx --env-file=.env src/scripts/ingest.ts",
@@ -42,6 +43,7 @@
     "@types/node": "^26.6.6",
     "@types/pg": "^8.23.1",
     "tsx": "^4.23.15",
-    "typescript": "^7.0.2"
+    "typescript": "^7.0.2",
+    "vitest": "5.1.2"
   }
 }

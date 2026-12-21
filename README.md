@@ -51,8 +51,10 @@ cd web
 npm install
 npm run dev              # http://localhost:5173
 
+API keys and DATABASE_URL are optional at import time; they are checked when first used, so tests and offline checks run without them.
+
 Scripts (see package.json):
-npm run dev, hello, typecheck
+npm run dev, hello, typecheck, test (vitest; offline, needs no keys or database)
 Database: db:check, db:migrate
 Offline checks: protocol:check, adapters:check, rules:check, rubric:check
 RAG: embed:check, rag:ingest, retrieve:check
