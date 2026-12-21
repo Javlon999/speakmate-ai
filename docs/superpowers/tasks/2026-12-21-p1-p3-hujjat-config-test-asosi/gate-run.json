@@ -1,0 +1,7 @@
+{"schema":1,"branch":"phase6","head":"f32470b09c0ad9d9d97eefad5573e6e55415d059","runner":"npm","started_at":"2026-12-21T16:45:10Z","completed_at":"2026-12-21T16:45:27Z","status":"PASSED","drift_detected":false,"gates":[
+{"id":"typecheck","source":"guide","status":"PASS","duration_ms":1678,"command":"npm run typecheck","exit_code":0},
+{"id":"unit","source":"guide","status":"PASS","duration_ms":1889,"command":"npm test","exit_code":0,"notes":"5 files, 40 tests passed"},
+{"id":"web-build","source":"guide","status":"PASS","duration_ms":2495,"command":"npm run build (cwd web)","exit_code":0},
+{"id":"web-lint","source":"guide","status":"PASS","duration_ms":3364,"command":"npm run lint (cwd web)","exit_code":0},
+{"id":"eval-and-api-scripts","source":"guide","status":"N/A","notes":"excluded by caller constraint: offline gates only (calls Anthropic/OpenAI)"}
+],"failures":{}}
