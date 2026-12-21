@@ -47,9 +47,9 @@ P-S3  Given API kalitlari va DATABASE_URL o'rnatilmagan
 
 | Ticket | Yopadi | Entry point | Asosiy gate | Status |
 | --- | --- | --- | --- | --- |
-| [P-1](../tickets/P-1-hujjat-va-config.md) Hujjat va config haqiqati | S1 | Light | Code review: hujjat koddan farq qilmasin | todo |
+| [P-1](../tickets/P-1-hujjat-va-config.md) Hujjat va config haqiqati | S1 | Light | Code review: hujjat koddan farq qilmasin | done |
 | [P-2](../tickets/P-2-baseline-v1.md) Baseline v1 | S2 | Light | Plan gate: solishtirish formati oldindan yozilgan | todo |
-| [P-3](../tickets/P-3-test-asosi.md) Test asosi: vitest | S3 | Light | QA gates | todo |
+| [P-3](../tickets/P-3-test-asosi.md) Test asosi: vitest | S3 | Light | QA gates | done |
 
 ## Definition of Done
 

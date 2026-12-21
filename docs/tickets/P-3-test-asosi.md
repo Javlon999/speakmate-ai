@@ -1,7 +1,7 @@
 # P-3 Test asosi: vitest
 
-Status: todo
-Tugadi: -
+Status: done
+Tugadi: 2026-12-21 cde063b (review fix f32470b)
 Faza: Poydevor ([plan](../plans/faza-0-poydevor.md))
 Entry point: Light
 Asosiy gate: QA gates
@@ -21,10 +21,10 @@ P-S3  Given API kalitlari va DATABASE_URL o'rnatilmagan
 
 ## TDD: avval yoziladigan testlar
 
-- [ ] config kalitsiz va DATABASE_URL'siz import qilinadi (Unit)
-- [ ] rubric.ts holatlari (Unit)
-- [ ] rules (struggle regex) holatlari (Unit)
-- [ ] protocol sxemalari (Unit)
+- [x] config kalitsiz va DATABASE_URL'siz import qilinadi (Unit)
+- [x] rubric.ts holatlari (Unit)
+- [x] rules (struggle regex) holatlari (Unit)
+- [x] protocol sxemalari (Unit)
 
 ## Qabul qoidasi
 
@@ -41,4 +41,6 @@ Route va WebSocket integratsiya testlari (ular faza ticketlarida).
 
 | Gate | Qaror | Sabab |
 | --- | --- | --- |
-| | | |
+| Code review | approve | CR-001 va CR-004 tuzatildi; CR-002, CR-003 fix-later |
+| QA gates | passed | typecheck, npm test, web build, web lint |
+| Baseline v1 | tasdiqlanmagan | P-2 bu runda yo'q: bog'liqlik bajarilmagan, regressiya bandi isbotlanmagan |

@@ -51,7 +51,7 @@ Faza `done` bo'ladi, qachonki uning barcha ticketlari `done` va Definition of Do
 
 | Faza | Plan | Ticketlar | Status |
 | --- | --- | --- | --- |
-| Poydevor | [faza-0-poydevor.md](plans/faza-0-poydevor.md) | P-1, P-2, P-3 | todo |
+| Poydevor | [faza-0-poydevor.md](plans/faza-0-poydevor.md) | P-1 done, P-3 done, P-2 todo | todo |
 | Faza 5 | [faza-5.md](plans/faza-5.md) | F5-1 … F5-5 | todo |
 | Faza 6 | [faza-6.md](plans/faza-6.md) | F6-1 … F6-6 | todo |
 | Faza 7 | [faza-7.md](plans/faza-7.md) | F7-1 … F7-9 | todo |
