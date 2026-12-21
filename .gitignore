@@ -6,3 +6,7 @@ dist
 *.log
 .codemie/
 .claude/settings.local.json
+# SDLC Factory local run files
+docs/superpowers/**/*.local.*
+docs/superpowers/**/evidence.local/
+docs/superpowers/**/dynamic-tests.local/

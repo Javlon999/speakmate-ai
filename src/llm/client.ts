@@ -1,5 +1,6 @@
 import Anthropic from "@anthropic-ai/sdk";
-import { config } from "../config.js";
+import { config, requireConfig } from "../config.js";
+import { lazy } from "../lib/lazy.js";
 
-export const anthropic = new Anthropic({ apiKey: config.ANTHROPIC_API_KEY });
-export const MODEL =config.MODEL_FAST;
+export const anthropic = lazy(() => new Anthropic({ apiKey: requireConfig("ANTHROPIC_API_KEY") }));
+export const MODEL = config.MODEL_FAST;

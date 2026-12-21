@@ -1,6 +1,5 @@
 import pg from "pg";
-import { config } from "../config.js";
+import { requireConfig } from "../config.js";
+import { lazy } from "../lib/lazy.js";
 
-if (!config.DATABASE_URL) throw new Error("DATABASE_URL .env da yo'q");
-
-export const pool = new pg.Pool({ connectionString: config.DATABASE_URL });
+export const pool = lazy(() => new pg.Pool({ connectionString: requireConfig("DATABASE_URL") }));

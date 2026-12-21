@@ -1,0 +1,311 @@
+{
+  "schema": "sdlc-factory/code-review-final@1",
+  "passed": true,
+  "decision": "request-changes",
+  "gate_decision": {
+    "gate": "code-review.final",
+    "decision": "approve",
+    "source": "hitl",
+    "rationale": "User approved after fix-up: CR-001 and CR-004 fixed, CR-002 and CR-003 deferred."
+  },
+  "gates": [
+    {
+      "gate": "code-review.final",
+      "decision": "request-changes",
+      "source": "hitl",
+      "rationale": "User chose to fix CR-001 and CR-004; CR-002 and CR-003 deferred (fix-later)."
+    },
+    {
+      "gate": "code-review.final",
+      "decision": "approve",
+      "source": "hitl",
+      "rationale": "User approved after fix-up: CR-001 and CR-004 fixed, CR-002 and CR-003 deferred."
+    }
+  ],
+  "reviewed_head": "f32470b09c0ad9d9d97eefad5573e6e55415d059",
+  "rounds": [
+    "final"
+  ],
+  "rationale": "One required P-1 criterion is partial: PGBOSS_DATABASE_URL is declared in config but read from process.env, and the config test only compares the key list to itself. 3 advisory findings (included in the 4 total); 0 deferred; 12 dismissed as noise or unreachable. Standards audit not run for this profile.",
+  "confidence": "high",
+  "check_confidence": null,
+  "risk_flags": [],
+  "open": 0,
+  "closed": {
+    "fixed": 1,
+    "moot": 0,
+    "decided": 0,
+    "wont_fix": 0
+  },
+  "findings": [
+    {
+      "id": "CR-001",
+      "kind": "code",
+      "severity": "critical",
+      "triage": "patch",
+      "file": "src/queue/scoring-queue.ts",
+      "line": 53,
+      "title": "PGBOSS_DATABASE_URL unused via config; test is tautological",
+      "problem": "PGBOSS_DATABASE_URL is declared and validated in src/config.ts:10, but src/queue/scoring-queue.ts:53 reads process.env.PGBOSS_DATABASE_URL directly and only uses config for DATABASE_URL. The P-1 test 'no unused variable in config.ts' is therefore partial: src/config.test.ts compares configKeys with a hard-coded copy of the same list and cannot detect an unused key.",
+      "impact": "The P-1 criterion that config.ts matches the code is unmet (partial on a required criterion). Config and runtime can drift without any check failing.",
+      "recommendation": "Read config.PGBOSS_DATABASE_URL in scoring-queue.ts instead of process.env, and make the config test check that each key in configKeys is referenced in src (or drop the key).",
+      "status": "fixed",
+      "fix": {
+        "change": "scoring-queue.ts reads config.PGBOSS_DATABASE_URL; config.test.ts scans src for a reader of every configKeys entry",
+        "test": "src/config.test.ts: every config key is read somewhere in src"
+      },
+      "disposition": {
+        "rationale": "recommended action accepted",
+        "source": "hitl",
+        "action": "fix-now"
+      }
+    },
+    {
+      "id": "CR-002",
+      "kind": "code",
+      "severity": "minor",
+      "triage": "advisory",
+      "file": "src/config.ts",
+      "line": 10,
+      "title": "Empty env value crashes config import",
+      "problem": "PGBOSS_DATABASE_URL= (or ANTHROPIC_API_KEY=) present but empty fails z.string().url()/min(1) at schema.parse, so every module importing config throws at import.",
+      "impact": "Trigger is an empty assignment left in .env; workaround is deleting the line or giving it a value. Not a default path.",
+      "recommendation": "Preprocess empty strings to undefined for the optional keys, e.g. z.preprocess((v) => (v === \"\" ? undefined : v), z.string().url().optional()).",
+      "status": "wont-fix",
+      "disposition": {
+        "rationale": "recommended action accepted",
+        "source": "hitl",
+        "action": "fix-later"
+      }
+    },
+    {
+      "id": "CR-003",
+      "kind": "code",
+      "severity": "minor",
+      "triage": "advisory",
+      "file": "src/db/pool.ts",
+      "line": 5,
+      "title": "No startup check for required keys",
+      "problem": "With lazy pool/client, a server started without DATABASE_URL or ANTHROPIC_API_KEY boots healthy and fails on the first request or WebSocket message. Documented in DECISIONS P-3 but no boot-time check was added.",
+      "impact": "Deliberate trade-off of the ticket (keys only when used); misconfiguration is surfaced later, with a clear message from requireConfig.",
+      "recommendation": "Optionally call requireConfig for both keys at server startup in src/index.ts (not in scripts or tests).",
+      "status": "wont-fix",
+      "disposition": {
+        "rationale": "recommended action accepted",
+        "source": "hitl",
+        "action": "fix-later"
+      }
+    },
+    {
+      "id": "CR-004",
+      "kind": "code",
+      "severity": "minor",
+      "triage": "advisory",
+      "file": "src/lib/lazy.ts",
+      "line": 5,
+      "title": "lazy() success path has no test",
+      "problem": "Only the missing-key failure path is asserted (src/config.test.ts). Memoization (??=), .bind(inst) and property delegation are untested, and all pool.query and anthropic calls go through this proxy.",
+      "impact": "The 6-line implementation is correct today; a later regression (e.g. dropped memoization creating a pool per access) would ship unnoticed.",
+      "recommendation": "Add src/lib/lazy.test.ts: factory called once across accesses, methods bound to the real instance, non-function properties delegated.",
+      "status": "fixed",
+      "fix": {
+        "change": "added lazy success-path tests (deferred factory, memoization, method binding, property delegation)",
+        "test": "src/lib/lazy.test.ts"
+      },
+      "disposition": {
+        "rationale": "user chose to fix the untested lazy() path along with CR-001",
+        "source": "hitl",
+        "action": "fix-now"
+      }
+    }
+  ],
+  "deferred": [],
+  "coverage_graded_at": "final",
+  "business_review": [
+    {
+      "kind": "story-ac",
+      "item": "P-1: ROADMAP.md and PROJECT_STATE.md restored from code",
+      "status": "pass",
+      "notes": "both files added, claims tagged verified or unverified"
+    },
+    {
+      "kind": "story-ac",
+      "item": "P-1: README updated (status, layout, Node >=22, eval counts, scripts)",
+      "status": "pass",
+      "notes": "README hunks cover all listed items"
+    },
+    {
+      "kind": "story-ac",
+      "item": "P-1: .env.example adds MODEL_FAST, MODEL_QUALITY, PGBOSS_DATABASE_URL; removes ANTHROPIC_MODEL, QDRANT_URL, REDIS_URL",
+      "status": "pass",
+      "notes": "adds and removals present"
+    },
+    {
+      "kind": "story-ac",
+      "item": "P-1: config.ts aligned with code and docs",
+      "status": "partial",
+      "notes": "PGBOSS_DATABASE_URL has no reader through config; scoring-queue.ts reads process.env"
+    },
+    {
+      "kind": "story-ac",
+      "item": "P-1: db:up/db:down get a compose file or are removed",
+      "status": "pass",
+      "notes": "scripts removed by user decision"
+    },
+    {
+      "kind": "story-ac",
+      "item": "P-1: check the MODEL_QUALITY default id",
+      "status": "na",
+      "notes": "process step: unverified offline, accepted limit in the task"
+    },
+    {
+      "kind": "story-ac",
+      "item": "P-1: scratch and .bak files cleaned",
+      "status": "pass",
+      "notes": "five files deleted"
+    },
+    {
+      "kind": "story-ac",
+      "item": "P-1 P-S1: clean clone starts server and web",
+      "status": "pending-stage-7",
+      "notes": "not executed, labelled in docs"
+    },
+    {
+      "kind": "story-ac",
+      "item": "P-1 test: README run-through on a clean clone",
+      "status": "pending-stage-7",
+      "notes": "manual verification, not run"
+    },
+    {
+      "kind": "story-ac",
+      "item": "P-1 test: no unused variable in config.ts",
+      "status": "partial",
+      "notes": "config.test.ts compares schema keys to a hard-coded copy; cannot detect an unused key"
+    },
+    {
+      "kind": "story-ac",
+      "item": "P-1 acceptance: all tests green",
+      "status": "pending-stage-7",
+      "notes": "Stage 7 evidence"
+    },
+    {
+      "kind": "story-ac",
+      "item": "P-1 acceptance: no eval regression vs baseline v1",
+      "status": "na",
+      "notes": "no prompt/graph/scoring change; baseline not evidenced (accepted limit)"
+    },
+    {
+      "kind": "story-ac",
+      "item": "P-1 acceptance: README and PROJECT_STATE.md updated",
+      "status": "pass",
+      "notes": "present"
+    },
+    {
+      "kind": "story-ac",
+      "item": "P-1 acceptance: short lesson in DECISIONS.md",
+      "status": "pass",
+      "notes": "P-1 section present"
+    },
+    {
+      "kind": "story-ac",
+      "item": "P-3: install vitest and add npm test",
+      "status": "pass",
+      "notes": "package.json and vitest.config.ts"
+    },
+    {
+      "kind": "story-ac",
+      "item": "P-3: config requires keys only when used",
+      "status": "pass",
+      "notes": "requireConfig plus lazy pool and client"
+    },
+    {
+      "kind": "story-ac",
+      "item": "P-3: first unit tests for rubric, rules and protocol",
+      "status": "pass",
+      "notes": "three test files added"
+    },
+    {
+      "kind": "story-ac",
+      "item": "P-3 P-S3: npm test green with no keys and no DATABASE_URL",
+      "status": "pending-stage-7",
+      "notes": "execution evidence"
+    },
+    {
+      "kind": "story-ac",
+      "item": "P-3 test: config imports without keys (Unit)",
+      "status": "pass",
+      "notes": "config.test.ts"
+    },
+    {
+      "kind": "story-ac",
+      "item": "P-3 test: rubric.ts cases (Unit)",
+      "status": "pass",
+      "notes": "rubric.test.ts"
+    },
+    {
+      "kind": "story-ac",
+      "item": "P-3 test: rules struggle regex cases (Unit)",
+      "status": "pass",
+      "notes": "rules.test.ts, 14 cases"
+    },
+    {
+      "kind": "story-ac",
+      "item": "P-3 test: protocol schemas (Unit)",
+      "status": "pass",
+      "notes": "protocol.test.ts"
+    },
+    {
+      "kind": "story-ac",
+      "item": "P-3 acceptance: all tests green",
+      "status": "pending-stage-7",
+      "notes": "Stage 7 evidence"
+    },
+    {
+      "kind": "story-ac",
+      "item": "P-3 acceptance: no eval regression vs baseline v1",
+      "status": "na",
+      "notes": "no scoring logic change; baseline not evidenced (accepted limit)"
+    },
+    {
+      "kind": "story-ac",
+      "item": "P-3 acceptance: README and PROJECT_STATE.md updated",
+      "status": "pass",
+      "notes": "present"
+    },
+    {
+      "kind": "story-ac",
+      "item": "P-3 acceptance: short lesson in DECISIONS.md",
+      "status": "pass",
+      "notes": "P-3 section present"
+    },
+    {
+      "kind": "story-ac",
+      "item": "P-3 out of scope: no route or WebSocket integration tests",
+      "status": "pass",
+      "notes": "unit tests only"
+    }
+  ],
+  "standards_review": [
+    {
+      "kind": "commit-format",
+      "status": "na",
+      "notes": "standards audit not run for this profile"
+    },
+    {
+      "kind": "code-quality",
+      "status": "na",
+      "notes": "standards audit not run for this profile"
+    },
+    {
+      "kind": "security",
+      "status": "na",
+      "notes": "standards audit not run for this profile"
+    }
+  ],
+  "final_round": {
+    "decision": "request-changes",
+    "rationale": "One required P-1 criterion is partial: PGBOSS_DATABASE_URL is declared in config but read from process.env, and the config test only compares the key list to itself. 3 advisory findings (included in the 4 total); 0 deferred; 12 dismissed as noise or unreachable. Standards audit not run for this profile.",
+    "confidence": "high",
+    "risk_flags": []
+  }
+}
