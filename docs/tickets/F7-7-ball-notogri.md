@@ -1,11 +1,11 @@
-# F7-6 "Ball noto'g'ri" tugmasi
+# F7-7 "Ball noto'g'ri" tugmasi
 
 Status: todo
 Tugadi: -
 Faza: Faza 7 ([plan](../plans/faza-7.md))
 Entry point: Light
 Asosiy gate: Feature verification
-Bog'liq: F7-2
+Bog'liq: F7-3
 
 ## Maqsad
 

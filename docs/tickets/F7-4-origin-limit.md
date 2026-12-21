@@ -1,15 +1,15 @@
-# F7-3 Origin, rate limit, sessiya chegarasi
+# F7-4 Origin, rate limit, sessiya chegarasi
 
 Status: todo
 Tugadi: -
 Faza: Faza 7 ([plan](../plans/faza-7.md))
 Entry point: Standard
 Asosiy gate: Code review (security lens)
-Bog'liq: F7-2
+Bog'liq: F7-3
 
 ## Maqsad
 
-WebSocket origin tekshiruvi; foydalanuvchi bo'yicha rate limit; sessiya xabar yoki token chegarasi; tarix oynasi.
+WebSocket origin tekshiruvi; foydalanuvchi bo'yicha rate limit; sessiya xabar yoki token chegarasi (tarix oynasi F5-6 da).
 
 ## Yopadigan BDD ssenariylar
 

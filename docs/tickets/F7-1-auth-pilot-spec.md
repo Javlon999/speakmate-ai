@@ -9,7 +9,7 @@ Bog'liq: F6-1
 
 ## Maqsad
 
-faza-7.md dagi `___` qarorlarini to'ldirish: auth usuli, deploy joyi, rozilik matni, o'chirish qamrovi, limitlar, timeout'lar.
+faza-7.md dagi `___` qarorlarini to'ldirish: Neon keyin nima bo'ladi, rozilik matni, o'chirish qamrovi, limitlar, timeout'lar; Supabase Auth oqimi (ro'yxatdan o'tish, kirish, parolni tiklash) va users jadvaliga bog'lash.
 
 ## Yopadigan BDD ssenariylar
 
@@ -61,6 +61,14 @@ F7-S11  Given production manzil
 F7-S12  Given sizdan boshqa odam
         When  u deploy manzilida to'liq oqimdan o'tadi
         Then  ro'yxatdan o'tish, rozilik, ovozli sessiya, ball va feedback yordamisiz ishlaydi
+
+F7-S13  Given baza Neon'dan Supabase'ga ko'chirilgan
+        When  eval'lar, matnli va ovozli sessiya ishlaydi
+        Then  natijalar Neon'dagi oxirgi o'lchov bilan bir xil, pg-boss va AudioStore (Supabase Storage) ishlaydi
+
+F7-S14  Given ro'yxatdan o'tgan foydalanuvchi
+        When  noto'g'ri parol bilan kiradi yoki token'siz WebSocket ochadi
+        Then  kirish va ulanish rad etiladi
 ```
 
 ## TDD: avval yoziladigan testlar

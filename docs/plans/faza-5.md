@@ -9,7 +9,7 @@ O'quvchi o'z tarixini, ball trendini, zaif mavzularini va mashq tavsiyasini ko'r
 
 ## Hozirgi holat
 
-Audit (21.12.2026): `/users/:id/sessions` API bor, web'da tarix ko'rinishi yo'q; daraja "B1" (index.ts) va mavzu "weekend" (App.tsx) qattiq yozilgan; WS manzili localhost; users jadvali bo'sh bo'lsa sessiya boshlanishi yiqiladi.
+Audit va kontekst hisoboti (21.12.2026): `/users` va `/users/:id/sessions` API bor; web'da faqat App.tsx, useChat.ts va ScoreCard.tsx bor, History.tsx repoda yo'q (F5-3 da yangidan yoziladi); `scores` jadvalida `rubric_version` ustuni allaqachon bor; har turda to'liq tarix yuboriladi; daraja "B1" (index.ts) va mavzu "weekend" (App.tsx) qattiq yozilgan; WS manzili localhost; users jadvali bo'sh bo'lsa sessiya boshlanishi yiqiladi.
 
 ## Spec qarorlari
 
@@ -19,6 +19,7 @@ Spec gate'da tasdiqlanadi. `___` bo'lgan joylar ochiq.
 - Daraja yagona manbadan: `users.target_level`.
 - Zaif mavzular evidence'dagi xato turlaridan, `practise-map` orqali.
 - Faza 7 gacha foydalanuvchi UI'da tanlanadi; egalik tekshiruvi Faza 7 da.
+- Kesh birinchi versiyaga kiradi: Anthropic prompt caching (o'zgarmas system prompt'lar boshida, o'zgaruvchan qism oxirida), embedding keshi, tarix oynasi, har LLM chaqiruvining token logi. Prompt caching uchun model bo'yicha minimal uzunlik bor, F5-6 plan gate'ida tekshiriladi
 
 ## BDD ssenariylar
 
@@ -54,6 +55,22 @@ F5-S7  Given baza toza, users jadvali bo'sh
 F5-S8  Given WS manzili env orqali berilgan
        When  web build qilinadi
        Then  web o'sha manzilga ulanadi, localhost'ga emas
+
+F5-S9  Given bir sessiyada tutor ikkinchi marta chaqiriladi
+       When  so'rov yuboriladi
+       Then  o'zgarmas system prompt keshdan o'qiladi va logda cache read tokenlari 0 dan katta
+
+F5-S10  Given sessiya tugadi
+        When  token logi ko'riladi
+        Then  har LLM chaqiruvi uchun input, cache read, cache write va output tokenlari hamda sessiya narxi bor
+
+F5-S11  Given bir xil retrieval so'rovi ikkinchi marta keladi
+        When  embedding kerak bo'ladi
+        Then  embedding keshdan olinadi, OpenAI qayta chaqirilmaydi
+
+F5-S12  Given sessiyada tarix oynasidan ko'p xabar bor
+        When  tutor chaqiriladi
+        Then  modelga faqat oxirgi N ta xabar yuboriladi (N spec'da)
 ```
 
 ## TDD testlar
@@ -67,6 +84,11 @@ F5-S8  Given WS manzili env orqali berilgan
 | F5-S6 | daraja manbasi: session.start va graf bir xil qiymat oladi | Unit + eval regressiyasi |
 | F5-S7 | migratsiyadan keyin seed foydalanuvchi | Integratsiya |
 | F5-S8 | config'dan WS URL | Unit |
+| F5-S9 | prompt tuzilishi: o'zgarmas qism boshida va cache_control bilan (LLM mock so'rovni tekshiradi) | Unit |
+| F5-S10 | token logi yozuvi va sessiya narxi hisobi | Unit + integratsiya |
+| F5-S11 | embedding keshi: bir xil matn ikkinchi marta chaqirilmaydi | Unit |
+| F5-S12 | tarix oynasi | Unit |
+| F5-S9, S10 | bir xil skriptli sessiya keshsiz va kesh bilan: token va narx solishtiriladi; eval regressiyasi yo'q | Eval |
 
 ## Ticketlar
 
@@ -77,10 +99,11 @@ F5-S8  Given WS manzili env orqali berilgan
 | [F5-3](../tickets/F5-3-tarix-korinishi.md) Web'da tarix ko'rinishi | S1, S2, S3 | Light | Feature verification | todo |
 | [F5-4](../tickets/F5-4-ball-trendi.md) Ball trendi | S4 | Light | Plan gate: trend formulasi | todo |
 | [F5-5](../tickets/F5-5-zaif-mavzular.md) Zaif mavzular va mashq tavsiyasi | S5 | Light | Feature verification | todo |
+| [F5-6](../tickets/F5-6-kesh-va-token.md) Kesh va token nazorati | S9, S10, S11, S12 | Standard | Plan gate: prompt tuzilishi va o'lchov usuli | todo |
 
 ## Definition of Done
 
-F5-S1…S8 yashil; struggle va scoring eval'larida baseline v1 ga nisbatan regressiya yo'q; ROADMAP va PROJECT_STATE da Faza 5 `done`.
+F5-S1…S12 yashil; struggle va scoring eval'larida baseline v1 ga nisbatan regressiya yo'q; kesh bilan sessiya narxi keshsiz holatdan past va DECISIONS.md da; ROADMAP va PROJECT_STATE da Faza 5 `done`.
 
 ## O'zgarishlar tarixi
 

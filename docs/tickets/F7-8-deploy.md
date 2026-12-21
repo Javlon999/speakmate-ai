@@ -1,15 +1,15 @@
-# F7-7 Deploy, pooler, production config
+# F7-8 Deploy: Vercel va Railway
 
 Status: todo
 Tugadi: -
 Faza: Faza 7 ([plan](../plans/faza-7.md))
 Entry point: Standard
 Asosiy gate: Feature verification production'da
-Bog'liq: F7-3, F7-4, F7-5
+Bog'liq: F7-4, F7-5, F7-6
 
 ## Maqsad
 
-Yangi Supabase loyihasi: schema.sql va migratsiyalar, pgvector, RAG chunk'larini qayta ingest; Supabase Storage bucket (audio, ommaviy emas); tanlangan joyga deploy; production env; pg-boss PGBOSS_DATABASE_URL bilan; /health.
+Web Vercel'ga (WS manzili env'dan, F5-1), backend va pg-boss worker Railway'ga (start skripti va kerak bo'lsa Dockerfile); production env (Supabase, Anthropic, OpenAI, Azure, STT); CORS va origin production manzillar bilan; /health.
 
 ## Yopadigan BDD ssenariylar
 

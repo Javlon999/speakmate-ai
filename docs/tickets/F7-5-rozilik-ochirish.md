@@ -1,15 +1,15 @@
-# F7-4 Rozilik va ma'lumotni o'chirish
+# F7-5 Rozilik va ma'lumotni o'chirish
 
 Status: todo
 Tugadi: -
 Faza: Faza 7 ([plan](../plans/faza-7.md))
 Entry point: Standard
 Asosiy gate: Spec gate va integratsiya testlari
-Bog'liq: F7-2
+Bog'liq: F7-3
 
 ## Maqsad
 
-O'zbekcha rozilik ekrani (audio ham); rozilik bo'lmaguncha sessiya yo'q; o'chirish so'rovi va kaskad.
+O'zbekcha rozilik ekrani (audio ham); rozilik bo'lmaguncha sessiya yo'q; o'chirish so'rovi va kaskad (baza, Storage'dagi audio, Supabase Auth foydalanuvchisi).
 
 ## Yopadigan BDD ssenariylar
 
@@ -26,7 +26,7 @@ F7-S6  Given o'quvchi ma'lumotini o'chirishni so'raydi
 ## TDD: avval yoziladigan testlar
 
 - [ ] rozilik bo'lmaguncha session.start rad etiladi (Integratsiya)
-- [ ] o'chirish kaskadi haqiqiy Postgres'da (Integratsiya)
+- [ ] o'chirish kaskadi Supabase'da va Storage'da (Integratsiya)
 
 ## Qabul qoidasi
 

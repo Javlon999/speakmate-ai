@@ -9,7 +9,7 @@ Poydevor tugagach, har keyingi ticket testdan boshlanadi va baseline bilan solis
 
 ## Hozirgi holat
 
-Audit (21.12.2026): unit yoki integratsiya testlari yo'q; config import paytida API kalitini talab qiladi; ROADMAP.md va PROJECT_STATE.md repoda yo'q; README va .env.example eskirgan (ANTHROPIC_MODEL o'qilmaydi, Qdrant va Redis ishlatilmaydi, PGBOSS_DATABASE_URL yo'q); db:up uchun compose fayl yo'q; eval raqamlari tasdiqlanmagan.
+Audit va kontekst hisoboti (21.12.2026): unit yoki integratsiya testlari yo'q; config import paytida ANTHROPIC_API_KEY ni talab qiladi va DATABASE_URL bo'lmasa xato tashlaydi; ROADMAP.md va PROJECT_STATE.md repoda yo'q; README va .env.example eskirgan (ANTHROPIC_MODEL o'qilmaydi, Qdrant va Redis ishlatilmaydi, PGBOSS_DATABASE_URL yo'q); db:up uchun compose fayl yo'q; eval raqamlari tasdiqlanmagan.
 
 ## Spec qarorlari
 
@@ -30,9 +30,9 @@ P-S2  Given eval:struggle, eval:retrieval va eval:scoring
       When  hech qanday kod o'zgarishidan oldin bir marta yurgiziladi
       Then  natija commit hash, model id va sana bilan baseline v1 sifatida saqlanadi
 
-P-S3  Given API kalitlari o'rnatilmagan
+P-S3  Given API kalitlari va DATABASE_URL o'rnatilmagan
       When  npm test yurgiziladi
-      Then  testlar LLM'siz ishlaydi va yashil chiqadi
+      Then  unit testlar LLM'siz va bazasiz ishlaydi va yashil chiqadi
 ```
 
 ## TDD testlar
@@ -41,7 +41,7 @@ P-S3  Given API kalitlari o'rnatilmagan
 | --- | --- | --- |
 | P-S1 | Toza klonda README bo'yicha ishga tushirish | Feature verification |
 | P-S2 | Baseline fayli commit, model id va har eval bo'yicha holatlar bilan | Eval |
-| P-S3 | config kalitsiz import qilinadi; rubric, rules, protocol unit testlari | Unit |
+| P-S3 | config kalitsiz va DATABASE_URL'siz import qilinadi; rubric, rules, protocol unit testlari | Unit |
 
 ## Ticketlar
 

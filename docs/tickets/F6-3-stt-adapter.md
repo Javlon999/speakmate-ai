@@ -21,12 +21,17 @@ F6-S1  Given mikrofon ruxsati berilgan
 F6-S6  Given speech-to-text xizmati xato beradi yoki javob bermaydi
        When  audio yuborilgan
        Then  timeout'dan keyin xabar chiqadi, sessiya buzilmaydi, xato log qilinadi
+
+F6-S10  Given o'quvchi "he go to school yesterday" deb gapiradi
+        When  transkript olinadi
+        Then  transkriptda xato saqlanadi ("he go"), STT uni "he went" ga tuzatmaydi
 ```
 
 ## TDD: avval yoziladigan testlar
 
 - [ ] adapter interfeys shartnomasi (Unit, contract)
 - [ ] timeout va xato xaritasi (Unit)
+- [ ] STT sinov to'plamida xatolar saqlanadi (Eval)
 
 ## Qabul qoidasi
 

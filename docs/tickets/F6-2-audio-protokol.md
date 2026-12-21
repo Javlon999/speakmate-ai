@@ -9,7 +9,7 @@ Bog'liq: F6-1
 
 ## Maqsad
 
-index.ts da `audio` xabarini ishlash: sxema tekshiruvi, o'lcham chegarasi, bo'sh audio, STT → grafga matn; `AudioStore` adapteri (lokal papka va Supabase Storage), bazada faqat yo'l va metadata; muddati o'tgan audio uchun tozalash ishi.
+index.ts da `audio` xabarini ishlash: sxema tekshiruvi, o'lcham chegarasi, bo'sh audio, STT → grafga matn; `AudioStore` interfeysi va lokal adapteri (Supabase adapteri F7-2 da), bazada faqat yo'l va metadata; muddati o'tgan audio uchun tozalash ishi.
 
 ## Yopadigan BDD ssenariylar
 
@@ -39,7 +39,7 @@ F6-S9  Given audio saqlash muddati o'tgan
 
 - [ ] audio xabari sxemasi: format, bo'sh, o'lcham (Unit)
 - [ ] audio handler STT mock bilan grafni chaqiradi (Integratsiya)
-- [ ] AudioStore shartnoma testi: lokal va Supabase (Unit, contract)
+- [ ] AudioStore shartnoma testi, lokal adapter (Unit, contract)
 - [ ] bazada audio bayt yo'q, faqat yo'l (Integratsiya)
 - [ ] muddati o'tgan audio tozalanadi (Integratsiya)
 

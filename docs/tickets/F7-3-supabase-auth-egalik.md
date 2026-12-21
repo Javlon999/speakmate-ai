@@ -1,15 +1,15 @@
-# F7-2 Auth va sessiya egaligi
+# F7-3 Supabase Auth va sessiya egaligi
 
 Status: todo
 Tugadi: -
 Faza: Faza 7 ([plan](../plans/faza-7.md))
 Entry point: Standard
 Asosiy gate: Code review (security lens)
-Bog'liq: F7-1
+Bog'liq: F7-2
 
 ## Maqsad
 
-Email auth qo'shish; har socket o'z foydalanuvchisiga bog'lanadi; score, end, text, audio va history uchun egalik guard'i; tugagan sessiyaga yozish taqiqlanadi.
+Supabase Auth bilan email va parol: web'da ro'yxatdan o'tish, kirish, parolni tiklash; backend har WebSocket va HTTP so'rovda Supabase token'ini tekshiradi; users jadvali Supabase foydalanuvchi id'siga bog'lanadi; score, end, text, audio va history uchun egalik guard'i; tugagan sessiyaga yozish taqiqlanadi.
 
 ## Yopadigan BDD ssenariylar
 
@@ -21,10 +21,16 @@ F7-S2  Given A o'quvchining sessiyasi
 F7-S3  Given sessiya tugagan
        When  unga yangi matn yoki audio yuboriladi
        Then  rad etiladi
+
+F7-S14  Given ro'yxatdan o'tgan foydalanuvchi
+        When  noto'g'ri parol bilan kiradi yoki token'siz WebSocket ochadi
+        Then  kirish va ulanish rad etiladi
 ```
 
 ## TDD: avval yoziladigan testlar
 
+- [ ] Supabase token'i server'da tekshiriladi (Unit)
+- [ ] token'siz yoki eskirgan token bilan WS rad etiladi (Integratsiya)
 - [ ] egalik guard'i har route va WS xabar turi uchun (Unit + integratsiya)
 - [ ] tugagan sessiyaga yozish rad etiladi (Integratsiya)
 
@@ -37,7 +43,7 @@ F7-S3  Given sessiya tugagan
 
 ## Qamrovdan tashqari
 
-Rozilik (F7-4).
+Google auth (Backlog); rozilik (F7-5).
 
 ## Gate log
 

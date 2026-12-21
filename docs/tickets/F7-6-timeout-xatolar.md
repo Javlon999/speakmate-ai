@@ -1,4 +1,4 @@
-# F7-5 Timeout va jim xatolarni yo'qotish
+# F7-6 Timeout va jim xatolarni yo'qotish
 
 Status: todo
 Tugadi: -
@@ -9,7 +9,7 @@ Bog'liq: F7-1
 
 ## Maqsad
 
-Anthropic va OpenAI chaqiruvlariga timeout; klassifikator xatosi log qilinadi; retrieval xatosi log'da; xato xabarlari bir tilda.
+Anthropic, OpenAI va Azure chaqiruvlariga timeout; klassifikator xatosi log qilinadi; retrieval xatosi log'da; xato xabarlari bir tilda.
 
 ## Yopadigan BDD ssenariylar
 

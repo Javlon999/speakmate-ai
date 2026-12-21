@@ -1,11 +1,11 @@
-# F7-8 Pilot sinovi
+# F7-9 Pilot sinovi
 
 Status: todo
 Tugadi: -
 Faza: Faza 7 ([plan](../plans/faza-7.md))
 Entry point: Light
 Asosiy gate: Feature verification
-Bog'liq: F7-7, F6-5
+Bog'liq: F7-8, F6-5
 
 ## Maqsad
 

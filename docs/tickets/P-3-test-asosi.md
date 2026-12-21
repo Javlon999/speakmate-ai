@@ -9,19 +9,19 @@ Bog'liq: P-2
 
 ## Maqsad
 
-vitest o'rnatish va `npm test`; config faqat kerak bo'lganda API kalitini talab qiladigan qilish; rubric, rules va protocol uchun birinchi unit testlar (rubric:check va rules:check mantig'i ko'chiriladi).
+vitest o'rnatish va `npm test`; config faqat kerak bo'lganda ANTHROPIC_API_KEY va DATABASE_URL ni talab qiladigan qilish (hozir import paytida talab qiladi); rubric, rules va protocol uchun birinchi unit testlar (rubric:check va rules:check mantig'i ko'chiriladi).
 
 ## Yopadigan BDD ssenariylar
 
 ```gherkin
-P-S3  Given API kalitlari o'rnatilmagan
+P-S3  Given API kalitlari va DATABASE_URL o'rnatilmagan
       When  npm test yurgiziladi
-      Then  testlar LLM'siz ishlaydi va yashil chiqadi
+      Then  unit testlar LLM'siz va bazasiz ishlaydi va yashil chiqadi
 ```
 
 ## TDD: avval yoziladigan testlar
 
-- [ ] config kalitsiz import qilinadi (Unit)
+- [ ] config kalitsiz va DATABASE_URL'siz import qilinadi (Unit)
 - [ ] rubric.ts holatlari (Unit)
 - [ ] rules (struggle regex) holatlari (Unit)
 - [ ] protocol sxemalari (Unit)

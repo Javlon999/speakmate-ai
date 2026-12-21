@@ -9,7 +9,7 @@ Bog'liq: F5-2
 
 ## Maqsad
 
-faza-6.md dagi barcha `___` qarorlarini to'ldirish: STT va TTS xizmati, audio format, eng uzun yozuv, kechikish byudjeti, audio saqlash muddati, coach ovozi; har qaror DECISIONS.md da sababi bilan.
+STT sinovi: 10–15 ta o'z yozuvingiz (o'zbekcha aksent, ataylab grammar xatolari bilan) 2–3 nomzodda transkript qilinadi; xato saqlanishi, xatolar soni, kechikish va narx jadvali DECISIONS.md ga. Keyin faza-6.md dagi qolgan qarorlar: STT va TTS xizmati, audio format, eng uzun yozuv, kechikish byudjeti, coach ovozi.
 
 ## Yopadigan BDD ssenariylar
 
@@ -49,11 +49,16 @@ F6-S8  Given o'quvchi ovozli xabar yubordi
 F6-S9  Given audio saqlash muddati o'tgan
        When  tozalash ishi ishlaydi
        Then  eski audio fayllar o'chiriladi, transkriptlar qoladi
+
+F6-S10  Given o'quvchi "he go to school yesterday" deb gapiradi
+        When  transkript olinadi
+        Then  transkriptda xato saqlanadi ("he go"), STT uni "he went" ga tuzatmaydi
 ```
 
 ## TDD: avval yoziladigan testlar
 
-- [ ] Kod yo'q: spec gate tasdig'i
+- [ ] STT sinov to'plami va natija jadvali (Eval)
+- [ ] Spec gate tasdig'i
 
 ## Qabul qoidasi
 
