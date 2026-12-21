@@ -26,9 +26,7 @@
     "eval:label": "tsx src/scripts/label-sessions.ts",
     "eval:scoring": "tsx --env-file=.env src/scripts/eval-scoring.ts",
     "score:session": "tsx --env-file=.env src/scripts/score-session.ts",
-    "feedback:check": "tsx --env-file=.env src/scripts/feedback-check.ts",
-    "db:up": "docker compose up -d",
-    "db:down": "docker compose down"
+    "feedback:check": "tsx --env-file=.env src/scripts/feedback-check.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.3.0",
